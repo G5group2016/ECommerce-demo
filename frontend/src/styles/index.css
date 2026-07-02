@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-slate-50 text-slate-900 dark:bg-primary-dark dark:text-slate-100 transition-colors duration-300;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+/*
+  Mobile nav drawer – fully opaque so text is always readable
+  in both light and dark themes regardless of what's behind.
+  The inline `style` in Navbar.jsx sets theme-specific bg;
+  this class provides the blur + transition base.
+*/
+.nav-mobile-drawer {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background 0.3s ease;
+}
+
+/* Light theme drawer */
+.nav-mobile-drawer {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+/* Dark theme drawer */
+.dark .nav-mobile-drawer {
+  background: rgba(10, 15, 30, 0.98);
+}
+
+/* Hover Scaling */
+.hover-scale {
+  @apply transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98];
+}
+
+/* Premium Gradient Text */
+.gradient-text {
+  @apply bg-gradient-to-r from-royal-500 via-purple-600 to-accent-orange bg-clip-text text-transparent;
+}
+
+.gradient-bg {
+  @apply bg-gradient-to-tr from-[#2563eb] to-[#7c3aed];
+}
+
+.text-gradient-purple {
+  @apply bg-gradient-to-r from-purple-500 to-indigo-600 bg-clip-text text-transparent;
+}
+
+/* Swiper Customize */
+.swiper-pagination-bullet-active {
+  background: #2563eb !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}
+
+.swiper-button-next, .swiper-button-prev {
+  color: #2563eb !important;
+}
